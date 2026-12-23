@@ -20,52 +20,58 @@
 
     <div class="topbar">
       <h1>GestureOS</h1>
+      <div id="camera-status" role="status" aria-live="polite">Starting camera…</div>
+      <div id="gesture-status" role="status" aria-live="polite">Show one hand</div>
       <div id="clock"></div>
     </div>
 
     <div class="apps">
 
-      <div class="app" onclick="openWindow('music')">
+      <button class="app" type="button" data-app="music">
         🎵
         <span>Music</span>
-      </div>
+      </button>
 
-      <div class="app" onclick="openWindow('notes')">
+      <button class="app" type="button" data-app="notes">
         📝
         <span>Notes</span>
-      </div>
+      </button>
 
-      <div class="app" onclick="openWindow('browser')">
+      <button class="app" type="button" data-app="browser">
         🌐
         <span>Browser</span>
-      </div>
+      </button>
 
     </div>
 
     <div class="window" id="music-window">
       <div class="window-header">
         Music App
-        <button onclick="closeWindow('music')">X</button>
+        <button type="button" data-close="music" aria-label="Close Music">X</button>
       </div>
       <div class="window-content">
-        <p>Cyber music system online.</p>
+        <label class="file-picker" for="music-file">Choose an audio file</label>
+        <input id="music-file" type="file" accept="audio/*">
+        <audio id="music-player" controls></audio>
+        <p id="music-status" aria-live="polite">Choose a song from your device to play it.</p>
       </div>
     </div>
 
     <div class="window" id="notes-window">
       <div class="window-header">
         Notes App
-        <button onclick="closeWindow('notes')">X</button>
+        <button type="button" data-close="notes" aria-label="Close Notes">X</button>
       </div>
       <div class="window-content">
-        <textarea placeholder="Write something..."></textarea>
+        <textarea id="notes" aria-label="Notes" placeholder="Write something..."></textarea>
+        <p id="notes-status" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="window" id="browser-window">
       <div class="window-header">
         Browser App
-        <button onclick="closeWindow('browser')">X</button>
+        <button type="button" data-close="browser" aria-label="Close Browser">X</button>
       </div>
       <div class="window-content">
         <iframe src="https://example.com"></iframe>
